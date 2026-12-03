@@ -12,6 +12,7 @@
     visibleProjects.forEach((project, index) => {
       const card = document.createElement("article");
       card.className = "project-card";
+      card.dataset.category = project.category;
       card.style.setProperty("--card-index", index);
 
       const visual = document.createElement("div");
@@ -87,4 +88,30 @@
   });
 
   renderProjects();
+
+  // 스크롤하면 섹션과 카드가 아래에서 부드럽게 떠오르도록
+  const revealTargets = document.querySelectorAll(
+    ".section-heading, .library-card, .interest-item, .story-card, .about-copy"
+  );
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealTargets.forEach((target) => {
+      const baseClass = target.classList[0];
+      const siblings = Array.from(target.parentElement.children).filter((el) =>
+        el.classList.contains(baseClass)
+      );
+      target.style.setProperty("--reveal-delay", `${Math.max(siblings.indexOf(target), 0) * 90}ms`);
+      target.classList.add("reveal");
+      observer.observe(target);
+    });
+  }
 })();

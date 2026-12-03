@@ -397,11 +397,11 @@ button {
 @keyframes card-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    translate: 0 16px;
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    translate: 0 0;
   }
 }
 
@@ -1489,5 +1489,245 @@ button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== 카테고리 색상 ===== */
+.library-card.accent-ent {
+  --accent: #8fb52f;
+  --accent-soft: #f1f8dc;
+  --accent-line: #cfe39a;
+}
+
+.library-card.accent-career {
+  --accent: #4a74c9;
+  --accent-soft: #e9effb;
+  --accent-line: #b7c9ee;
+}
+
+.library-card.accent-dubit {
+  --accent: #e0793f;
+  --accent-soft: #fcefe6;
+  --accent-line: #f1c4a6;
+}
+
+.library-card[class*="accent-"] {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--accent-line);
+  background: linear-gradient(170deg, var(--accent-soft) 0%, #fbfbf9 62%);
+  transition: border-color 220ms ease, transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 320ms ease;
+}
+
+.library-card[class*="accent-"]::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--accent);
+  transform: scaleX(0.18);
+  transform-origin: left;
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  content: "";
+}
+
+.library-card[class*="accent-"]:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 40px -18px var(--accent);
+}
+
+.library-card[class*="accent-"]:hover::before {
+  transform: scaleX(1);
+}
+
+.library-card[class*="accent-"] .library-num,
+.library-card[class*="accent-"] li::before {
+  color: var(--accent);
+}
+
+.library-card[class*="accent-"] .story-link span {
+  display: inline-block;
+  transition: transform 220ms ease;
+}
+
+.library-card[class*="accent-"]:hover .story-link span {
+  transform: translateX(5px);
+}
+
+/* 프로젝트 카테고리: Persona = 세이지 그린, Education = 블루 */
+.project-card[data-category="persona"] {
+  --accent: #5f8a55;
+  --accent-soft: #e7efe2;
+}
+
+.project-card[data-category="education"] {
+  --accent: #4a74c9;
+  --accent-soft: #e6edfa;
+}
+
+.project-card {
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 320ms ease,
+    border-color 220ms ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent, #c9d0b5);
+  box-shadow: 0 22px 46px -24px var(--accent, #999);
+}
+
+.project-meta > span:first-child {
+  border-radius: 99px;
+  padding: 4px 9px;
+  background: var(--accent-soft, transparent);
+  color: var(--accent, inherit);
+  font-weight: 500;
+}
+
+.project-visual .visual-orbit,
+.project-visual .visual-symbol {
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-card:hover .visual-orbit-one {
+  transform: rotate(-5deg) scale(1.06);
+}
+
+.project-card:hover .visual-orbit-two {
+  transform: rotate(70deg) scale(1.04);
+}
+
+.project-card:hover .visual-symbol {
+  transform: scale(1.12) rotate(-8deg);
+}
+
+.visual-symbol {
+  animation: symbol-float 5s ease-in-out infinite;
+}
+
+@keyframes symbol-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+/* 필터 버튼에 카테고리 색 점 */
+.filter-button[data-filter="persona"],
+.filter-button[data-filter="education"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.filter-button[data-filter="persona"]::before,
+.filter-button[data-filter="education"]::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  content: "";
+}
+
+.filter-button[data-filter="persona"]::before { background: #5f8a55; }
+.filter-button[data-filter="education"]::before { background: #4a74c9; }
+
+.filter-button[data-filter="persona"].is-active,
+.filter-button[data-filter="persona"]:hover {
+  border-color: #5f8a55;
+  background: #5f8a55;
+}
+
+.filter-button[data-filter="education"].is-active,
+.filter-button[data-filter="education"]:hover {
+  border-color: #4a74c9;
+  background: #4a74c9;
+}
+
+.filter-button.is-active::before,
+.filter-button:hover::before {
+  background: white;
+}
+
+/* ===== 모션 ===== */
+.orbit-one { animation: orbit-spin-one 38s linear infinite; }
+.orbit-two { animation: orbit-spin-two 52s linear infinite reverse; }
+.orbit-three { animation: orbit-spin-three 64s linear infinite; }
+
+@keyframes orbit-spin-one {
+  to { transform: translate(-50%, -50%) rotate(329deg); }
+}
+
+@keyframes orbit-spin-two {
+  to { transform: translate(-50%, -50%) rotate(402deg); }
+}
+
+@keyframes orbit-spin-three {
+  to { transform: translate(-50%, -50%) rotate(369deg); }
+}
+
+.hero-sun {
+  animation: sun-breathe 7s ease-in-out infinite;
+}
+
+@keyframes sun-breathe {
+  0%, 100% { scale: 1; box-shadow: 0 30px 90px rgb(143 176 67 / 24%); }
+  50% { scale: 1.05; box-shadow: 0 34px 110px rgb(143 176 67 / 38%); }
+}
+
+.hero-art-star {
+  animation: star-twinkle 4s ease-in-out infinite;
+}
+
+.star-two {
+  animation-delay: 1.6s;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 1; rotate: 0deg; scale: 1; }
+  50% { opacity: 0.45; rotate: 45deg; scale: 0.8; }
+}
+
+.status-dot {
+  animation: status-pulse 2.4s ease-out infinite;
+}
+
+@keyframes status-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(146 184 46 / 45%); }
+  100% { box-shadow: 0 0 0 10px rgb(146 184 46 / 0%); }
+}
+
+.hero-copy > * {
+  animation: hero-rise 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero-copy > :nth-child(2) { animation-delay: 90ms; }
+.hero-copy > :nth-child(3) { animation-delay: 180ms; }
+.hero-copy > :nth-child(4) { animation-delay: 270ms; }
+
+@keyframes hero-rise {
+  from { opacity: 0; translate: 0 26px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* 스크롤하면 떠오르기 (home.js가 .reveal을 붙임) */
+.reveal {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 700ms ease, translate 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 220ms ease,
+    box-shadow 320ms ease;
+  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms, 0ms;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    translate: none;
   }
 }
