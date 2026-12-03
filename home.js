@@ -44,9 +44,14 @@
       const appLink = document.createElement("a");
       appLink.className = "button button-dark project-open";
       appLink.href = project.url;
-      appLink.target = "_blank";
-      appLink.rel = "noopener noreferrer";
-      appLink.innerHTML = '프로그램 열기 <span aria-hidden="true">↗</span>';
+      if (project.download) {
+        // 데스크톱 앱: 새 탭 없이 설치 파일을 바로 내려받음
+        appLink.innerHTML = '설치 파일 받기 <span aria-hidden="true">↓</span>';
+      } else {
+        appLink.target = "_blank";
+        appLink.rel = "noopener noreferrer";
+        appLink.innerHTML = '프로그램 열기 <span aria-hidden="true">↗</span>';
+      }
 
       const logLink = document.createElement("a");
       logLink.className = "project-log-link";

@@ -62,6 +62,48 @@ window.siteProjects = [
     ]
   },
   {
+    id: "jinjin-matjib",
+    name: "진진맞집",
+    category: "education",
+    categoryLabel: "EDUCATION",
+    description: "진로진학 상담 기록·일정·신청서를 한곳에서 관리하는 Windows용 상담 프로그램. 학생 정보는 선생님 PC에만 암호화해 저장합니다.",
+    status: "Windows 설치 파일 배포 중",
+    // 데스크톱 앱이라 '프로그램 열기' 대신 설치 파일을 바로 내려받습니다. 항상 최신 버전으로 연결됩니다.
+    url: "https://github.com/eduicms7-cyber/jinjin-matjib-releases/releases/latest/download/JinjinMatjib-Setup.exe",
+    download: true,
+    // 소스 저장소는 비공개라서 설치 안내와 버전 기록이 있는 공개 배포 저장소로 연결합니다.
+    repository: "https://github.com/eduicms7-cyber/jinjin-matjib-releases",
+    visual: "visual-education",
+    symbol: "◎",
+    logs: [
+      {
+        date: "2026.12.03",
+        title: "Windows 설치 파일 공개 배포",
+        description: "홈페이지에서 설치 파일을 바로 내려받을 수 있게 했습니다. 설치한 뒤에는 새 버전이 나오면 프로그램이 알려 주고, 선생님이 확인해야만 업데이트합니다."
+      },
+      {
+        date: "2026.07.21",
+        title: "온라인 상담 답장 초안 작성",
+        description: "학생 신청서에 이메일로 답장할 때 AI가 초안을 써 주고, 파일 첨부와 참조 발송도 할 수 있게 했습니다."
+      },
+      {
+        date: "2026.06.24",
+        title: "진로진학상담 신청서함",
+        description: "학생들이 구글폼으로 낸 상담 신청서를 불러와 학생과 자동으로 연결하고, 대면 상담은 일정으로, 온라인 상담은 이메일 답장으로 이어지게 했습니다."
+      },
+      {
+        date: "2026.06.19",
+        title: "진로·진학 사이트 즐겨찾기",
+        description: "왼쪽 메뉴 아래에 자주 쓰는 진로·진학 사이트를 모아 두고, 브라우저 링크를 끌어다 놓아 추가할 수 있게 했습니다."
+      },
+      {
+        date: "2026.05.25",
+        title: "첫 버전: 학생 관리와 NEIS 상담일지",
+        description: "학생 명렬표 일괄 등록, 학생별 상담 이력, NEIS 항목에 맞춘 상담일지와 일정 관리를 갖춘 첫 버전을 만들었습니다."
+      }
+    ]
+  },
+  {
     id: "togather-3c",
     name: "togather-3c",
     category: "education",
